@@ -19,27 +19,36 @@ response = requests.get(url, headers=headers, timeout=15)
 if response.status_code == 200:
     player = response.json()
 
-    #Display basic player information
+    #PLAYER STATS
     print("Player:", player["name"])
     print("Town Hall:", player["townHallLevel"])
     print("\n")
 
-
-    #HOME VILLAGE HEROES ONLY!! BUILDER BASE WE DONT CARE ABOUT
+	
+    #HEROES
     print("Heroes:")
     for hero in player["heroes"]:
-        if hero["village"] == "home":
+        if hero["village"] == "home": #nobody cares about the battle machine and battle copter
             print(hero["name"], "- Level", hero["level"])
     print("\n")
-    #HOME VILLAGE TROOP LEVELS ONLY ONCE AGAIN
+
+
+    #TROOPS
+    #super troops are shown as level 1 and cannot be individually upgraded so they stay shown as level 1. Their levels are in line with regular troop levels. 
+    #super troops are therefore redundant to show and should be filtered out. 
+    #unfortunately some super troops don't start with the word super so we have to resort to manual checking.
+    super_troops = ["Super Barbarian", "Super Archer", "Super Giant", "Sneaky Goblin", "Super Wall Breaker", "Rocket Balloon", "Super Wizard", "Super Dragon", "Inferno Dragon", "Super Minion", "Super Valkyrie", "Super Witch", "Ice Hound", "Super Bowler", "Super Miner", "Super Hog Rider"]
+
     print("Troops:")
     for troop in player["troops"]:
-        if troop["village"] == "home":
+        if troop["village"] == "home" and troop["name"] not in super_troops: #exclude the builder base troops
             print(troop["name"], "- Level", troop["level"])
     print("\n")
-    #Display spell levels
+
+
+    #SPELLS
     print("Spells:")
-    for spell in player["spells"]: #SPELLS ARE NOT IN BUILDER BASE!!!
+    for spell in player["spells"]: #spells aren't even in the builder base so we can skip checking
         print(spell["name"], "- Level", spell["level"])
 
 
