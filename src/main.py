@@ -22,6 +22,27 @@ if response.status_code == 200:
     #Display basic player information
     print("Player:", player["name"])
     print("Town Hall:", player["townHallLevel"])
+    print("\n")
+
+
+    #HOME VILLAGE HEROES ONLY!! BUILDER BASE WE DONT CARE ABOUT
+    print("Heroes:")
+    for hero in player["heroes"]:
+        if hero["village"] == "home":
+            print(hero["name"], "- Level", hero["level"])
+    print("\n")
+    #HOME VILLAGE TROOP LEVELS ONLY ONCE AGAIN
+    print("Troops:")
+    for troop in player["troops"]:
+        if troop["village"] == "home":
+            print(troop["name"], "- Level", troop["level"])
+    print("\n")
+    #Display spell levels
+    print("Spells:")
+    for spell in player["spells"]: #SPELLS ARE NOT IN BUILDER BASE!!!
+        print(spell["name"], "- Level", spell["level"])
+
+
 else:
     print("Error retrieving player data:", response.status_code)
 
