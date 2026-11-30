@@ -1,5 +1,6 @@
 import requests # sends requests to API
 import os # allows python to access the key
+import json #
 
 #Get API key from environment
 api_key = os.getenv("COC_API_KEY")
@@ -15,21 +16,39 @@ url = "https://api.clashofclans.com/v1/players/%23" + player_tag
 headers = {"Authorization": "Bearer " + api_key}
 response = requests.get(url, headers=headers, timeout=15)
 
+#Load Town Hall upgrade limits
+with open("data/upgrade_limits.json", "r") as file:
+    upgrade_limits = json.load(file)
+
 #Check if request was successful
 if response.status_code == 200:
     player = response.json()
+    town_hall = str(player["townHallLevel"])
+    limits = upgrade_limits.get(town_hall, {})
+
 
     #PLAYER STATS
     print("Player:", player["name"])
     print("Town Hall:", player["townHallLevel"])
     print("\n")
 
-	
+
     #HEROES
     print("Heroes:")
     for hero in player["heroes"]:
         if hero["village"] == "home": #nobody cares about the battle machine and battle copter
-            print(hero["name"], "- Level", hero["level"])
+            name = hero["name"]
+            level = hero["level"]
+            max_level = limits.get("heroes", {}).get(name)
+
+            #Calculate remaining upgrades
+            if max_level is None:
+                print(name, "- Level", level, "- Max unknown")
+            elif level >= max_level:
+                print(name, "- Level", level, "- MAXED")
+            else:
+                remaining = max_level - level
+                print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
     print("\n")
 
 
@@ -41,15 +60,35 @@ if response.status_code == 200:
 
     print("Troops:")
     for troop in player["troops"]:
-        if troop["village"] == "home" and troop["name"] not in super_troops: #exclude the builder base troops
-            print(troop["name"], "- Level", troop["level"])
+        if troop["village"] == "home" and troop["name"] not in super_troops: #exclude builder base and super troops
+            name = troop["name"]
+            level = troop["level"]
+            max_level = limits.get("troops", {}).get(name)
+
+            if max_level is None:
+                print(name, "- Level", level, "- Max unknown")
+            elif level >= max_level:
+                print(name, "- Level", level, "- MAXED")
+            else:
+                remaining = max_level - level
+                print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
     print("\n")
 
 
     #SPELLS
     print("Spells:")
-    for spell in player["spells"]: #spells aren't even in the builder base so we can skip checking
-        print(spell["name"], "- Level", spell["level"])
+    for spell in player["spells"]: #spells don't even exist in builder base battles so one less step is required. 
+        name = spell["name"]
+        level = spell["level"]
+        max_level = limits.get("spells", {}).get(name)
+
+        if max_level is None:
+            print(name, "- Level", level, "- Max unknown")
+        elif level >= max_level:
+            print(name, "- Level", level, "- MAXED")
+        else:
+            remaining = max_level - level
+            print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
 
 
 else:
