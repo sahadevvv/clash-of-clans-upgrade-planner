@@ -82,6 +82,9 @@ Enter a valid Clash of Clans player tag when prompted.
 
 Example Input and Output
 
+
+TO TEST CODE, USE PLAYER TAGS LQ8ULCYJ2 AND QU9C8L2GR. If you have your own clash of clans account, feel free to use that tag aswell!
+
 Example player input:
 
 ```text
