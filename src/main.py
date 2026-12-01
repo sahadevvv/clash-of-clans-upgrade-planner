@@ -25,6 +25,7 @@ if response.status_code == 200:
     player = response.json()
     town_hall = str(player["townHallLevel"])
     limits = upgrade_limits.get(town_hall, {})
+    upgrades = [] # ALL UNFINISHED UPGRADES GO HERE
 
 
     #PLAYER STATS
@@ -48,6 +49,7 @@ if response.status_code == 200:
                 print(name, "- Level", level, "- MAXED")
             else:
                 remaining = max_level - level
+                upgrades.append({"name": name, "category": "heroes", "level": level, "max_level": max_level, "remaining": remaining})
                 print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
     print("\n")
 
@@ -71,6 +73,7 @@ if response.status_code == 200:
                 print(name, "- Level", level, "- MAXED")
             else:
                 remaining = max_level - level
+                upgrades.append({"name": name, "category": "troops", "level": level, "max_level": max_level, "remaining": remaining})
                 print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
     print("\n")
 
@@ -88,7 +91,46 @@ if response.status_code == 200:
             print(name, "- Level", level, "- MAXED")
         else:
             remaining = max_level - level
+            upgrades.append({"name": name, "category": "spells", "level": level, "max_level": max_level, "remaining": remaining})
             print(name, "- Level", level, "/", max_level, "-", remaining, "upgrades remaining")
+
+    print("\n")
+        #Ask user what to prioritize
+    print("What would you like to prioritize?")
+    print("1. Heroes")
+    print("2. Troops")
+    print("3. Spells")
+    print("4. Everything")
+
+    choice = input("Enter your choice: ")
+
+    #Filter upgrades based on user preference
+    if choice == "1":
+        selected = [u for u in upgrades if u["category"] == "heroes"]
+    elif choice == "2":
+        selected = [u for u in upgrades if u["category"] == "troops"]
+    elif choice == "3":
+        selected = [u for u in upgrades if u["category"] == "spells"]
+    else:
+        selected = upgrades
+
+    #Sorts the upgrades by remaining levels. 
+    selected.sort(key=lambda u: u["remaining"], reverse=True)
+     
+
+    #Once sorted, show the 5 recommended upgrades.
+    print("\n")
+    print("Recommended Upgrades:")
+
+    if len(selected) == 0:
+        print("No known unfinished upgrades in this category.")
+    else:
+        for i, upgrade in enumerate(selected[:5], start=1):
+            print(i, "-", upgrade["name"], "- Level", upgrade["level"], "/", upgrade["max_level"], "-", upgrade["remaining"], "upgrades remaining")
+
+
+
+
 
 
 else:
