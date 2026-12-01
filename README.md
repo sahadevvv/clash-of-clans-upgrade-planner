@@ -138,7 +138,7 @@ Completed
 - [x] Connect to the Clash of Clans API
 - [x] Retrieve live player information
 - [x] Display hero, troop, and spell levels
-- [x] Filter out Builder Base units and super troops
+- [x] Filter out Builder Base units and super troops [SCHEDULE FEATURE, not on HW9]
 - [x] Create Town Hall-specific JSON dataset
 - [x] Calculate remaining upgrades
 - [x] Implement user priority selection
