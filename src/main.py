@@ -58,7 +58,7 @@ if response.status_code == 200:
     #super troops are shown as level 1 and cannot be individually upgraded so they stay shown as level 1. Their levels are in line with regular troop levels. 
     #super troops are therefore redundant to show and should be filtered out. 
     #unfortunately some super troops don't start with the word super so we have to resort to manual checking.
-    super_troops = ["Super Barbarian", "Super Archer", "Super Giant", "Sneaky Goblin", "Super Wall Breaker", "Rocket Balloon", "Super Wizard", "Super Dragon", "Inferno Dragon", "Super Minion", "Super Yeti" "Super Valkyrie", "Super Witch", "Ice Hound", "Super Bowler", "Super Miner", "Super Hog Rider"]
+    super_troops = ["Super Barbarian", "Super Archer", "Super Giant", "Sneaky Goblin", "Super Wall Breaker", "Rocket Balloon", "Super Wizard", "Super Dragon", "Inferno Dragon", "Super Minion", "Super Yeti", "Super Valkyrie", "Super Witch", "Ice Hound", "Super Bowler", "Super Miner", "Super Hog Rider"]
 
     print("Troops:")
     for troop in player["troops"]:
