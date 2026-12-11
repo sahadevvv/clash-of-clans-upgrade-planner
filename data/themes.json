@@ -1,0 +1,135 @@
+
+{
+    "classic": {
+        "name": "Classic Village",
+        "background": "#211E19",
+        "sidebar": "#29251E",
+        "surface": "#332E25",
+        "border": "#4A4133",
+        "primary": "#D9AC60",
+        "secondary": "#8AAB62",
+        "text": "#F5EBD9",
+        "muted": "#B2A48F"
+    },
+    "9": {
+        "name": "Dark Fortress",
+        "background": "#0D0D10",
+        "sidebar": "#151519",
+        "surface": "#202026",
+        "border": "#33333D",
+        "primary": "#A49AB8",
+        "secondary": "#74658C",
+        "text": "#F1EFF5",
+        "muted": "#96939F"
+    },
+    "10": {
+        "name": "Inferno",
+        "background": "#130D0A",
+        "sidebar": "#1D1410",
+        "surface": "#2B1C15",
+        "border": "#543021",
+        "primary": "#FF7029",
+        "secondary": "#FFB347",
+        "text": "#FFF0E5",
+        "muted": "#BCA091"
+    },
+    "11": {
+        "name": "White Citadel",
+        "background": "#F1EEE8",
+        "sidebar": "#E6E1D8",
+        "surface": "#FFFFFF",
+        "border": "#D8D0C3",
+        "primary": "#B85A24",
+        "secondary": "#D5A12E",
+        "text": "#302820",
+        "muted": "#776C60"
+    },
+    "12": {
+        "name": "Electric Fortress",
+        "background": "#0C1425",
+        "sidebar": "#111E33",
+        "surface": "#192C48",
+        "border": "#29466A",
+        "primary": "#48B8FF",
+        "secondary": "#FFD166",
+        "text": "#EAF5FF",
+        "muted": "#92ACC7"
+    },
+    "13": {
+        "name": "Frozen Fortress",
+        "background": "#0B1D24",
+        "sidebar": "#102B33",
+        "surface": "#193C45",
+        "border": "#305A63",
+        "primary": "#64E8DC",
+        "secondary": "#77B9F2",
+        "text": "#E8FFFC",
+        "muted": "#91B9BD"
+    },
+    "14": {
+        "name": "Ancient Jungle",
+        "background": "#101D13",
+        "sidebar": "#192B1C",
+        "surface": "#263B28",
+        "border": "#41563A",
+        "primary": "#D7C45B",
+        "secondary": "#76BD65",
+        "text": "#F1F5DF",
+        "muted": "#A3B397"
+    },
+    "15": {
+        "name": "Arcane Fortress",
+        "background": "#140D24",
+        "sidebar": "#201532",
+        "surface": "#302047",
+        "border": "#4D3569",
+        "primary": "#B78AFF",
+        "secondary": "#65D9E8",
+        "text": "#F4EAFF",
+        "muted": "#B2A0CC"
+    },
+    "16": {
+    "name": "Nature Citadel",
+    "background": "#111510",
+    "sidebar": "#191E16",
+    "surface": "#222A1E",
+    "border": "#343F2D",
+    "primary": "#EFC66A",
+    "secondary": "#91BD65",
+    "text": "#F7F0DE",
+    "muted": "#A8B39C"
+	},
+    "17": {
+        "name": "Infernal Citadel",
+        "background": "#151317",
+        "sidebar": "#211D23",
+        "surface": "#302831",
+        "border": "#503A3D",
+        "primary": "#FF7043",
+        "secondary": "#C39A78",
+        "text": "#FFF0E7",
+        "muted": "#B6A3A5"
+    },
+    "18": {
+        "name": "Celestial Fortress",
+        "background": "#101827",
+        "sidebar": "#192438",
+        "surface": "#263650",
+        "border": "#3B5272",
+        "primary": "#8DC8FF",
+        "secondary": "#D8C9F5",
+        "text": "#EAF3FF",
+        "muted": "#A1B4CF"
+    },
+    "19": {
+        "name": "Endgame Fortress",
+        "background": "#19111E",
+        "sidebar": "#25192C",
+        "surface": "#39283F",
+        "border": "#594060",
+        "primary": "#E4A6FF",
+        "secondary": "#D6B575",
+        "text": "#FFF0FF",
+        "muted": "#BFA5C7"
+    }
+}
