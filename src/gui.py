@@ -9,9 +9,11 @@ ctk.set_default_color_theme("blue")
 app = ctk.CTk()
 app.title("Clash of Clans Upgrade Planner")
 app.geometry("1100x700")
+app.minsize(900, 650)
 
 player = None
 upgrades = []
+current_category = "overview"
 
 # Navigation categories
 categories = [
@@ -23,6 +25,21 @@ categories = [
     "pets",
     "equipment"
 ]
+
+# Sorting options
+sort_options = [
+    "Default",
+    "Alphabetical",
+    "Most upgrades remaining",
+    "Fewest upgrades remaining",
+    "Highest completion",
+    "Lowest completion"
+]
+
+# Filter variables
+search_var = ctk.StringVar(value="")
+sort_var = ctk.StringVar(value="Default")
+hide_maxed_var = ctk.BooleanVar(value=False)
 
 # Sidebar
 sidebar = ctk.CTkFrame(app, width=220, corner_radius=0)
@@ -63,6 +80,37 @@ category_label = ctk.CTkLabel(
 )
 category_label.pack(pady=15)
 
+# Filter toolbar
+filter_frame = ctk.CTkFrame(
+    main_frame,
+    fg_color="transparent"
+)
+
+search_entry = ctk.CTkEntry(
+    filter_frame,
+    placeholder_text="Search units...",
+    textvariable=search_var
+)
+search_entry.pack(side="left", fill="x", expand=True, padx=5)
+
+sort_menu = ctk.CTkOptionMenu(
+    filter_frame,
+    values=sort_options,
+    variable=sort_var,
+    width=210,
+    command=lambda value: refresh_category()
+)
+sort_menu.pack(side="left", padx=5)
+
+hide_maxed_checkbox = ctk.CTkCheckBox(
+    filter_frame,
+    text="Hide maxed",
+    variable=hide_maxed_var,
+    command=lambda: refresh_category()
+)
+hide_maxed_checkbox.pack(side="left", padx=5)
+
+# Scrollable content
 content = ctk.CTkScrollableFrame(main_frame)
 content.pack(fill="both", expand=True)
 
@@ -73,7 +121,93 @@ def clear_content():
         widget.destroy()
 
 
-# Create a statistics card
+# Calculate unit completion
+def unit_completion(unit):
+
+    maximum = unit["max_level"]
+
+    if maximum is None or maximum <= 0:
+        return None
+
+    if maximum == 1:
+        return 1.0 if unit["level"] >= 1 else 0.0
+
+    return max(
+        0,
+        min((unit["level"] - 1) / (maximum - 1), 1)
+    )
+
+
+# Filter and sort units
+def filter_units(units):
+
+    selected = list(units)
+
+    # Search by unit name
+    search = search_var.get().strip().lower()
+
+    if search:
+        selected = [
+            unit for unit in selected
+            if search in unit["name"].lower()
+        ]
+
+    # Hide maxed units
+    if hide_maxed_var.get():
+        selected = [
+            unit for unit in selected
+            if unit["remaining"] != 0
+        ]
+
+    sort = sort_var.get()
+
+    # Alphabetical sorting
+    if sort == "Alphabetical":
+        return sorted(
+            selected,
+            key=lambda unit: unit["name"].lower()
+        )
+
+    if sort == "Default":
+        return selected
+
+    # Keep unknown maximum levels at the bottom
+    known = [
+        unit for unit in selected
+        if unit_completion(unit) is not None
+    ]
+
+    unknown = [
+        unit for unit in selected
+        if unit_completion(unit) is None
+    ]
+
+    if sort == "Most upgrades remaining":
+        known.sort(
+            key=lambda unit: unit["remaining"],
+            reverse=True
+        )
+
+    elif sort == "Fewest upgrades remaining":
+        known.sort(
+            key=lambda unit: unit["remaining"]
+        )
+
+    elif sort == "Highest completion":
+        known.sort(
+            key=unit_completion,
+            reverse=True
+        )
+
+    elif sort == "Lowest completion":
+        known.sort(
+            key=unit_completion
+        )
+
+    return known + unknown
+
+
+# Create statistics card
 def create_stat_card(parent, label, value, row, column):
 
     card = ctk.CTkFrame(parent)
@@ -147,7 +281,7 @@ def show_overview():
         1, 1
     )
 
-    # Warn about unknown maximum levels
+    # Unknown maximum level warning
     if stats["unknown"] > 0:
         ctk.CTkLabel(
             content,
@@ -161,7 +295,7 @@ def show_overview():
         font=("Arial", 22, "bold")
     ).pack(anchor="w", padx=20, pady=15)
 
-    # Display progress for each category
+    # Display category statistics
     for category in categories[1:]:
 
         selected = [
@@ -201,6 +335,7 @@ def show_overview():
 
         # Category progress bar
         if known > 0:
+
             progress = ctk.CTkProgressBar(card)
             progress.pack(fill="x", padx=15, pady=10)
             progress.set(stats["completion"] / 100)
@@ -219,27 +354,52 @@ def show_overview():
 # Display selected category
 def show_category(category):
 
+    global current_category
+
+    current_category = category
+
     clear_content()
     category_label.configure(text=category.title())
+
+    # Hide toolbar on overview
+    filter_frame.pack_forget()
 
     if player is None:
         return
 
-    # Display overview dashboard
     if category == "overview":
         show_overview()
         return
 
-    # Filter units by category
-    selected = [
+    # Place toolbar above scrollable content
+    content.pack_forget()
+
+    filter_frame.pack(
+        fill="x",
+        pady=(0, 10)
+    )
+
+    content.pack(fill="both", expand=True)
+
+    # Retrieve category units
+    category_units = [
         unit for unit in upgrades
         if unit["category"] == category
     ]
 
+    selected = filter_units(category_units)
+
+    # Display result count
+    ctk.CTkLabel(
+        content,
+        text=f"Showing {len(selected)} of {len(category_units)} units",
+        text_color="gray"
+    ).pack(anchor="w", padx=15, pady=5)
+
     if not selected:
         ctk.CTkLabel(
             content,
-            text="No units available in this category."
+            text="No matching units."
         ).pack(pady=20)
         return
 
@@ -262,8 +422,10 @@ def show_category(category):
 
         if maximum is None:
             text = f"Level {level} | Max unknown"
+
         elif remaining == 0:
             text = f"Level {level}/{maximum} | MAXED"
+
         else:
             text = f"Level {level}/{maximum} | {remaining} upgrades remaining"
 
@@ -273,14 +435,36 @@ def show_category(category):
         ).pack(anchor="w", padx=15)
 
         # Individual progress bar
-        if maximum is not None and maximum > 0:
+        completion = unit_completion(unit)
+
+        if completion is not None:
 
             progress = ctk.CTkProgressBar(card)
             progress.pack(fill="x", padx=15, pady=10)
-            progress.set(min(level / maximum, 1))
+            progress.set(completion)
 
             if remaining == 0:
                 progress.configure(progress_color="#22c55e")
+
+
+# Refresh currently selected category
+def refresh_category(*args):
+
+    if current_category != "overview":
+        show_category(current_category)
+
+
+# Navigate between categories
+def navigate(category):
+
+    global current_category
+
+    current_category = "overview"
+
+    # Clear search when switching tabs
+    search_var.set("")
+
+    show_category(category)
 
 
 # Retrieve player data
@@ -300,11 +484,14 @@ def load_village():
         )
 
         status_label.configure(text="")
-        show_category("overview")
+        navigate("overview")
 
     except Exception as error:
         status_label.configure(text=str(error))
 
+
+# Refresh results when typing
+search_var.trace_add("write", refresh_category)
 
 # Load button
 ctk.CTkButton(
@@ -314,6 +501,12 @@ ctk.CTkButton(
     width=180
 ).pack(pady=10)
 
+# Allow Enter to load village
+player_tag.bind(
+    "<Return>",
+    lambda event: load_village()
+)
+
 # Navigation buttons
 for category in categories:
 
@@ -322,7 +515,7 @@ for category in categories:
         text=category.title(),
         width=180,
         height=40,
-        command=lambda c=category: show_category(c)
+        command=lambda c=category: navigate(c)
     ).pack(pady=8)
 
 app.mainloop()
