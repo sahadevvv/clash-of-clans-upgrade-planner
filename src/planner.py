@@ -2,13 +2,13 @@
 import json
 from pathlib import Path
 
-# Locate the upgrade limits file
+# Locate upgrade limits
 data_path = Path(__file__).resolve().parent.parent / "data" / "upgrade_limits.json"
 
 with open(data_path, "r") as file:
     upgrade_limits = json.load(file)
 
-# Super Troops cannot be upgraded independently
+# Super Troops
 super_troops = [
     "Super Barbarian",
     "Super Archer",
@@ -29,16 +29,42 @@ super_troops = [
     "Super Hog Rider"
 ]
 
+# Hero pets
+pets = [
+    "L.A.S.S.I",
+    "Electro Owl",
+    "Mighty Yak",
+    "Unicorn",
+    "Frosty",
+    "Diggy",
+    "Poison Lizard",
+    "Phoenix",
+    "Spirit Fox",
+    "Angry Jelly",
+    "Sneezy"
+]
+
+# Siege machines
+siege_machines = [
+    "Wall Wrecker",
+    "Battle Blimp",
+    "Stone Slammer",
+    "Siege Barracks",
+    "Log Launcher",
+    "Flame Flinger",
+    "Battle Drill",
+    "Troop Launcher"
+]
+
 def get_upgrades(player):
     town_hall = str(player["townHallLevel"])
     limits = upgrade_limits.get(town_hall, {})
     upgrades = []
 
-    # Process heroes, troops and spells
-    for category in ["heroes", "troops", "spells"]:
+    for category in ["heroes", "troops", "spells", "heroEquipment"]:
         for unit in player.get(category, []):
 
-            # Exclude Builder Base units
+            # Exclude Builder Base
             if unit.get("village", "home") != "home":
                 continue
 
@@ -55,9 +81,22 @@ def get_upgrades(player):
             level = unit["level"]
             max_level = limits.get(category, {}).get(name)
 
-            # Squads can reach level 2 at TH19
+            # Squad maximum at TH19
             if name.endswith(" Squad") and int(town_hall) == 19:
-                max_level = 2
+                max_level = 3
+
+            # Assign display category
+            display_category = category
+
+            if name in pets:
+                display_category = "pets"
+
+            elif name in siege_machines:
+                display_category = "siege machines"
+
+            elif category == "heroEquipment":
+                display_category = "equipment"
+                max_level = unit.get("maxLevel")
 
             # Calculate remaining upgrades
             remaining = None
@@ -68,7 +107,7 @@ def get_upgrades(player):
             # Store unit information
             upgrades.append({
                 "name": name,
-                "category": category,
+                "category": display_category,
                 "level": level,
                 "max_level": max_level,
                 "remaining": remaining

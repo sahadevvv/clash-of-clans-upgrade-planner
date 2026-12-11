@@ -63,7 +63,7 @@ def clear_content():
 # Display selected category
 def show_category(category):
     clear_content()
-    category_label.configure(text=category.capitalize())
+    category_label.configure(text=category.title())
 
     if player is None:
         return
@@ -136,11 +136,22 @@ ctk.CTkButton(
     width=180
 ).pack(pady=10)
 
+# Navigation categories
+categories = [
+    "overview",
+    "heroes",
+    "troops",
+    "spells",
+    "siege machines",
+    "pets",
+    "equipment"
+]
+
 # Navigation buttons
-for category in ["overview", "heroes", "troops", "spells"]:
+for category in categories:
     ctk.CTkButton(
         sidebar,
-        text=category.capitalize(),
+        text=category.title(),
         width=180,
         height=40,
         command=lambda c=category: show_category(c)
