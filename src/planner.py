@@ -56,6 +56,7 @@ siege_machines = [
     "Troop Launcher"
 ]
 
+# Retrieve upgrade information
 def get_upgrades(player):
     town_hall = str(player["townHallLevel"])
     limits = upgrade_limits.get(town_hall, {})
@@ -114,3 +115,53 @@ def get_upgrades(player):
             })
 
     return upgrades
+
+
+# Calculate upgrade statistics
+def get_statistics(upgrades):
+
+    # Include units with known maximum levels
+    known = [
+        unit for unit in upgrades
+        if unit["max_level"] is not None
+        and unit["max_level"] > 0
+    ]
+
+    # Total possible upgrade levels
+    total_levels = sum(
+        max(0, unit["max_level"] - 1)
+        for unit in known
+    )
+
+    # Completed upgrade levels
+    completed_levels = sum(
+        max(0, min(unit["level"], unit["max_level"]) - 1)
+        for unit in known
+    )
+
+    # Remaining upgrades
+    remaining = sum(
+        unit["remaining"] for unit in known
+    )
+
+    # Number of maxed units
+    maxed = sum(
+        1 for unit in known
+        if unit["remaining"] == 0
+    )
+
+    # Calculate completion percentage
+    completion = 0
+
+    if total_levels > 0:
+        completion = completed_levels / total_levels * 100
+    elif known:
+        completion = 100
+
+    return {
+        "completion": completion,
+        "remaining": remaining,
+        "maxed": maxed,
+        "total": len(upgrades),
+        "unknown": len(upgrades) - len(known)
+    }
