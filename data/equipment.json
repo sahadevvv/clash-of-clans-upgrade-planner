@@ -1,0 +1,85 @@
+
+{
+    "Barbarian King": {
+        "Common": [
+            "Barbarian Puppet",
+            "Rage Vial",
+            "Earthquake Boots",
+            "Vampstache"
+        ],
+        "Epic": [
+            "Giant Gauntlet",
+            "Spiky Ball",
+            "Snake Bracelet",
+            "Stick Horse"
+        ],
+        "Legendary": [
+            "Blizzard Axe"
+        ]
+    },
+    "Archer Queen": {
+        "Common": [
+            "Archer Puppet",
+            "Invisibility Vial",
+            "Giant Arrow",
+            "Healer Puppet"
+        ],
+        "Epic": [
+            "Frozen Arrow",
+            "Magic Mirror",
+            "Action Figure",
+            "Monolith Arrow"
+        ]
+    },
+    "Grand Warden": {
+        "Common": [
+            "Eternal Tome",
+            "Life Gem",
+            "Rage Gem",
+            "Healing Tome"
+        ],
+        "Epic": [
+            "Fireball",
+            "Heroic Torch",
+            "Lavaloon Puppet"
+        ]
+    },
+    "Royal Champion": {
+        "Common": [
+            "Seeking Shield",
+            "Royal Gem",
+            "Hog Rider Puppet",
+            "Haste Vial"
+        ],
+        "Epic": [
+            "Rocket Spear",
+            "Electro Boots",
+            "Frost Flake"
+        ]
+    },
+    "Minion Prince": {
+        "Common": [
+            "Henchmen Puppet",
+            "Dark Orb",
+            "Metal Pants",
+            "Noble Iron"
+        ],
+        "Epic": [
+            "Dark Crown",
+            "Meteor Staff",
+            "Portal Pendant"
+        ]
+    },
+    "Dragon Duke": {
+        "Common": [
+            "Fire Heart",
+            "Flame Blower",
+            "Stun Blaster",
+            "Electro Fangs"
+        ],
+        "Epic": [
+            "Rocket Backpack",
+            "Revenge Deck"
+        ]
+    }
+}
